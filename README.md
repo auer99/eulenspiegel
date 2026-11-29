@@ -1,16 +1,18 @@
-# Eulenspiegel-Werkstatt V7
+# Eulenspiegel-Werkstatt V8 Mobile/PWA
 
-Finalisierte statische Lernapp mit fünf Pfaden: Verstehen, Bauen, 25 Mustertexte, Schreiben/Überarbeiten und Fortschritt.
+Die Lernapp ist jetzt für Smartphones optimiert und als Progressive Web App installierbar.
 
-## In V7 umgesetzt
-- verknüpfter Ablauf vom Builder direkt zum Editor
-- Plan bleibt während des Schreibens sichtbar
-- einheitlicher 18-Punkte-Qualitätscheck mit vier Bewertungsstufen
-- fünfstufiger Überarbeitungsmodus: Inhalt, Spannung, Dialog, Sprache, Korrektur
-- Wortschatzhilfen für Sprechverben, Bewegungsverben, Reaktionen und Spannung
-- Fortschritt und Text getrennt für jede der 25 Redewendungen im Browser gespeichert
-- Druck-/Abgabeansicht mit Plan, Text und Wortzahl
-- 25 Mustertexte mit Leseauftrag, Skizze, Spannungsbogen und Baukasten-Zuordnung
+## Mobile Funktionen
+- untere, daumenfreundliche 5-Punkt-Navigation
+- mindestens 44 px große Touch-Ziele
+- responsive Einspaltenansicht auf kleinen Displays
+- größere Leseschrift und mobil optimierter Editor
+- Safe-Area-Unterstützung für iPhone-Notch und Home-Indikator
+- lokale Speicherung pro Redewendung
+- Offline-Nutzung über Service Worker
+- installierbar über „Zum Home-Bildschirm“ bzw. den Installieren-Button
+- App-Icons in 192 × 192 und 512 × 512 px
+- Druck-/Abgabeansicht bleibt erhalten
 
 ## GitHub Pages
-Alle Dateien in ein Repository laden. Unter **Settings → Pages → Deploy from a branch** aktivieren. Kein Backend nötig.
+Alle Dateien einschließlich `manifest.webmanifest`, `sw.js` und der beiden Icons hochladen. Danach **Settings → Pages → Deploy from a branch** aktivieren. Service Worker und Installation funktionieren über HTTPS, das GitHub Pages automatisch bereitstellt.

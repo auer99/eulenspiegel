@@ -2,8 +2,8 @@ const $=s=>document.querySelector(s), main=document.querySelector('main');
 const state=JSON.parse(localStorage.getItem('euV7')||'{"items":{}}');
 const save=()=>localStorage.setItem('euV7',JSON.stringify(state));
 main.innerHTML='<section id="learn" class="tab"></section><section id="build" class="tab hidden"></section><section id="stories" class="tab hidden"></section><section id="write" class="tab hidden"></section><section id="progress" class="tab hidden"></section>';
-document.querySelector('nav').innerHTML='<button data-tab="learn">1. Verstehen</button><button data-tab="build">2. Bauen</button><button data-tab="stories">3. Beispiele</button><button data-tab="write">4. Schreiben</button><button data-tab="progress">5. Fortschritt</button>';
-function tab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$('#'+id).classList.remove('hidden');if(id==='progress')drawProgress()}
+document.querySelector('nav').innerHTML='<button data-tab="learn">🎯<br>Verstehen</button><button data-tab="build">🧩<br>Bauen</button><button data-tab="stories">📚<br>Beispiele</button><button data-tab="write">✍️<br>Schreiben</button><button data-tab="progress">🏆<br>Fortschritt</button>';
+function tab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$('#'+id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));scrollTo({top:0,behavior:'smooth'});if(id==='progress')drawProgress()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 const phraseOpts=()=>idioms.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');
 const options=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
@@ -26,3 +26,5 @@ function openWriter(i=0){let d=item(i),p=d.plan;$('#write').innerHTML=`<h2>4. Sc
 openWriter(0);
 function drawProgress(){let rows=idioms.map((r,i)=>{let d=item(i),n=d.checks.filter(Boolean).length,status=d.text?(d.words>=270?'✍️ geschrieben':'📝 begonnen'):'⬜ offen';return `<tr><td>${i+1}</td><td>${r[0]}</td><td>${d.understood?'✅':'⬜'}</td><td>${status}</td><td>${n}/18</td><td><button class=open data-i="${i}">Öffnen</button></td></tr>`}).join('');$('#progress').innerHTML=`<h2>5. Fortschritt pro Redewendung</h2><div class=card><table><thead><tr><th>Nr.</th><th>Redewendung</th><th>Verstanden</th><th>Text</th><th>Check</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;document.querySelectorAll('.open').forEach(b=>b.onclick=()=>{openWriter(+b.dataset.i);tab('write')})}
 drawProgress();
+
+tab('learn');
